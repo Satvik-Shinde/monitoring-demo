@@ -2,6 +2,15 @@ name: CICD
 
 on:
  workflow_dispatch:
+  inputs:
+    environment: 
+     default: 'dev'
+     required: true
+     type: choice
+     options:
+       - dev
+       - prod
+       - staging
 
 jobs:
   code:
