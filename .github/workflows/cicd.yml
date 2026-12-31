@@ -34,6 +34,7 @@ jobs:
        run: echo "testing the code"
 
   deploy:
+    if: inputs.environment == 'dev'
     needs: test
     runs-on: ubuntu-latest
     steps:
