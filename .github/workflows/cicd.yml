@@ -11,18 +11,21 @@ jobs:
         run: echo "Clone the code from GitHub"
 
   build:
+    needs: code
     runs-on: ubuntu-latest
     steps:
       - name: Build Docker Container
         run: echo "Docker Container Build"
 
   test:
+   needs: build
    runs-on: ubuntu-latest
    steps:
      - name: test the code background
        run: echo "testing the code"
 
   deploy:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - name: deploy the code
