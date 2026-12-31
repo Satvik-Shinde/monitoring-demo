@@ -3,7 +3,10 @@ name: Hello
 
 #runs on a trigger
 on:
-  workflow_dispatch:
+  push:
+   branches: [main]
+   paths: 
+    - '**.html'
 
 #these are jobs 
 jobs:
