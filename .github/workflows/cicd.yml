@@ -1,0 +1,30 @@
+name: CICD
+
+on:
+ workflow_dispatch:
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout code 
+        run: echo "Clone the code from GitHub"
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build Docker Container
+        run: echo "Docker Container Build"
+
+  test:
+   runs-on: ubuntu-latest
+   steps:
+     - name: test the code background
+       run: echo "testing the code"
+
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: deploy the code
+        run: echo "Deploying the Code"
+  
