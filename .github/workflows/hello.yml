@@ -6,12 +6,9 @@ on:
   push:
    branches: [master]
 
-#these are jobs inside the workflows
+#these are jobs 
 jobs:
-
-#name of the job
-   greet:
-    #this is a github runner,each job runs on a runner
+    greet:
      runs-on: ubuntu-latest
      steps:
         - name: say hello to user
@@ -19,3 +16,9 @@ jobs:
 
         - name: say hello to username
           run: echo "Hello $USER"
+
+    details:
+     runs-on: ubuntu-latest
+     steps:
+       - name: details of the python and docker 
+         run: docker --version && python --version
